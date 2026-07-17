@@ -1,0 +1,22 @@
+<!-- templates/messages.html -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="messages-container" style="width: 100%; max-width: 450px; margin: 0 auto 15px auto;">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" 
+                     style="padding: 12px; 
+                            border-radius: 8px; 
+                            text-align: center; 
+                            font-size: 0.95rem;
+                            font-weight: 500;
+                            margin-bottom: 10px;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                            background-color: {{ '#fee2e2' if category == 'error' else '#dcfce7' }};
+                            color: {{ '#991b1b' if category == 'error' else '#166534' }};
+                            border: 1px solid {{ '#fca5a5' if category == 'error' else '#bbf7d0' }};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}

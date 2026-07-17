@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Acerca de - Mi Aplicación{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 550px; text-align: center;">
+    <h2 class="form-title" style="color: var(--primary-color);">Acerca de la Aplicación</h2>
+    
+    <div style="margin: 1.5rem 0; text-align: left; line-height: 1.7; color: var(--text-color);">
+        <p>
+            Esta es una aplicación web de demostración desarrollada con <strong>Flask</strong> y 
+            <strong>Python</strong>, diseñada para aprender a gestionar flujos de datos mediante formularios, 
+            plantillas dinámicas con Jinja2 y persistencia temporal en memoria.
+        </p>
+
+        <h3 style="margin-top: 1.5rem; font-size: 1.2rem; color: var(--primary-hover);">Características Clave:</h3>
+        <ul style="padding-left: 20px;">
+            <li><strong>Arquitectura modular:</strong> Uso de plantillas base (<code>base.html</code>) para un diseño limpio y reutilizable.</li>
+            <li><strong>Mensajería activa:</strong> Sistema de alertas instantáneas con <code>flash</code> para errores y éxitos.</li>
+            <li><strong>Diseño adaptativo:</strong> CSS moderno y responsivo con variables personalizables.</li>
+        </ul>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+    <div style="font-size: 0.9rem; color: #6b7280;">
+        <p>Desarrollado en VS Code como parte de las clases de Flask.</p>
+        <p><strong>Versión:</strong> 1.0.0</p>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('formulario') }}" class="btn-submit" style="display: inline-block; text-decoration: none;">
+            Ir al Formulario
+        </a>
+    </div>
+</div>
+{% endblock %}

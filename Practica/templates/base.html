@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi sitio Flask{% endblock %}</title>
+    <!-- Vinculación del CSS usando la ruta correcta en Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header style="background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div style="max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <h1 style="margin: 0; font-size: 1.5rem; color: var(--primary-color);">Mi Aplicación</h1>
+            <nav style="font-weight: 500;">
+                <a href="{{ url_for('index') }}" style="text-decoration: none; color: var(--text-color); margin-right: 15px;">Inicio</a>
+                <span style="color: var(--border-color);">|</span>
+                <a href="{{ url_for('formulario') }}" style="text-decoration: none; color: var(--text-color); margin: 0 15px;">Formulario</a>
+                <span style="color: var(--border-color);">|</span>
+                <a href="{{ url_for('lista') }}" style="text-decoration: none; color: var(--text-color); margin: 0 15px;">Lista</a>
+                <span style="color: var(--border-color);">|</span>
+                <a href="{{ url_for('acerca') }}" style="text-decoration: none; color: var(--text-color); margin-left: 15px;">Acerca de</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding: 40px 20px; min-height: calc(100vh - 160px); box-sizing: border-box;">
+        <!-- Inclusión automática de alertas (mensajes flash) en todas las páginas -->
+        {% include 'messages.html' %}
+
+        <!-- Bloque donde se inyectará el contenido de cada plantilla hija -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #6b7280; font-size: 0.9rem; border-top: 1px solid var(--border-color); background-color: var(--card-bg);">
+        © 2026 - Clase Flask
+    </footer>
+
+</body>
+</html>

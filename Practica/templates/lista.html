@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Usuarios Registrados - Mi Sitio{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 650px;">
+    <h2 class="form-title" style="color: var(--primary-color);">Direcciones Registradas</h2>
+
+    <!-- Verificamos si hay usuarios en la lista -->
+    {% if usuarios %}
+        <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color); color: var(--primary-hover);">
+                        <th style="padding: 12px 8px; font-weight: 600;">Nombre</th>
+                        <th style="padding: 12px 8px; font-weight: 600;">Apellido</th>
+                        <th style="padding: 12px 8px; font-weight: 600;">Calle / Dirección</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usuario in usuarios %}
+                        <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s;">
+                            <td style="padding: 12px 8px; color: var(--text-color);">{{ usuario.nombre }}</td>
+                            <td style="padding: 12px 8px; color: var(--text-color);">{{ usuario.apellido }}</td>
+                            <td style="padding: 12px 8px; color: var(--text-color); font-style: italic;">{{ usuario.calle }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <!-- Mensaje elegante en caso de que la lista esté vacía -->
+        <div style="text-align: center; padding: 2rem 0; color: #6b7280;">
+            <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📍</span>
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 500;">No hay direcciones registradas todavía.</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">Los datos que registres aparecerán en esta tabla.</p>
+        </div>
+    {% endif %}
+
+    <div style="text-align: center; margin-top: 1.5rem; display: flex; gap: 15px; justify-content: center;">
+        <a href="{{ url_for('formulario') }}" class="btn-submit" style="display: inline-block; text-decoration: none; width: auto; padding: 0.75rem 1.5rem;">
+            Registrar Nuevo
+        </a>
+        <a href="{{ url_for('index') }}" class="btn-submit" style="display: inline-block; text-decoration: none; width: auto; padding: 0.75rem 1.5rem; background-color: var(--border-color); color: var(--text-color);">
+            Ir al Inicio
+        </a>
+    </div>
+</div>
+{% endblock %}
+

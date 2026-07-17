@@ -1,0 +1,137 @@
+/* static/css/style.css */
+:root {
+  --primary-color: #1b4332;      /* Verde pino oscuro muy elegante */
+  --primary-hover: #2d6a4f;      /* Verde bosque más vibrante para el hover */
+  --accent-color: #52b788;       /* Verde menta/esmeralda para detalles sutiles */
+  --bg-color: #f4f7f5;           /* Blanco roto con un levísimo toque verdoso */
+  --card-bg: #ffffff;            /* Blanco puro para las tarjetas */
+  --text-color: #2d312e;         /* Gris casi negro con matiz oliva */
+  --border-color: #cbd5e1;       /* Gris suave para los bordes */
+  --focus-ring: rgba(82, 183, 136, 0.25); /* Resplandor verde menta al hacer foco */
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Contenedor principal que empuja el footer hacia abajo */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Tarjeta elegante para el Formulario y Listas */
+.form-container {
+  background-color: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 16px; /* Esquinas más curvas y modernas */
+  border-top: 5px solid var(--primary-color); /* Línea decorativa verde oscuro arriba */
+  box-shadow: 0 10px 25px -5px rgba(27, 67, 50, 0.08), 
+              0 8px 10px -6px rgba(27, 67, 50, 0.04);
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+.form-title {
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary-color);
+}
+
+/* Grupo de campos */
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs con foco refinado */
+.form-control {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: #fcfdfc;
+  transition: all 0.25s ease-in-out;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Botones con transiciones suaves */
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(27, 67, 50, 0.15);
+}
+
+.btn-submit:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 12px -1px rgba(27, 67, 50, 0.25);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+/* Enlaces del Menú en la cabecera */
+header nav a {
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: var(--accent-color) !important; /* Resalta en verde claro al pasar el mouse */
+}
+
+/* Tablas elegantes en verde */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: var(--primary-color) !important;
+  border-bottom: 2px solid var(--primary-color) !important;
+}
+
+tr:hover {
+  background-color: #f7faf8; /* Sutil efecto hover en las filas de la tabla */
+}

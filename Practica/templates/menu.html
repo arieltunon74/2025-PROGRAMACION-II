@@ -1,0 +1,15 @@
+<!-- templates/menu.html -->
+<header style="background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+    <div style="max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+        <h1 style="margin: 0; font-size: 1.5rem; color: var(--primary-color);">Mi Aplicación</h1>
+        <nav style="font-weight: 500;">
+            <a href="{{ url_for('index') }}" style="text-decoration: none; color: var(--text-color); margin-right: 15px;">Inicio</a>
+            <span style="color: var(--border-color);">|</span>
+            <a href="{{ url_for('formulario') }}" style="text-decoration: none; color: var(--text-color); margin: 0 15px;">Formulario</a>
+            <span style="color: var(--border-color);">|</span>
+            <a href="{{ url_for('lista') }}" style="text-decoration: none; color: var(--text-color); margin: 0 15px;">Lista</a>
+            <span style="color: var(--border-color);">|</span>
+            <a href="{{ url_for('acerca') }}" style="text-decoration: none; color: var(--text-color); margin-left: 15px;">Acerca de</a>
+        </nav>
+    </div>
+</header>

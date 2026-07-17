@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Dirección - Mi Sitio{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="form-title">Registrar Dirección</h2>
+
+    <!-- El formulario envía los datos mediante POST a la ruta /procesar -->
+    <form action="{{ url_for('procesar') }}" method="POST">
+        
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <!-- El atributo 'name' debe coincidir exactamente con request.form.get("nombre") en app.py -->
+            <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Juan" required>
+        </div>
+
+        <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <!-- El atributo 'name' debe coincidir exactamente con request.form.get("apellido") en app.py -->
+            <input type="text" id="apellido" name="apellido" class="form-control" placeholder="Ej. Pérez" required>
+        </div>
+
+        <div class="form-group">
+            <label for="calle">Calle / Dirección</label>
+            <!-- El atributo 'name' debe coincidir exactamente con request.form.get("calle") en app.py -->
+            <input type="text" id="calle" name="calle" class="form-control" placeholder="Ej. Av. de Mayo 1234" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Registrar</button>
+    </form>
+</div>
+{% endblock %}
